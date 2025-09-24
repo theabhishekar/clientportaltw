@@ -159,7 +159,7 @@ export default function SignInViewPage() {
             <p className='text-lg'>
               &ldquo;Manufacturing Innovation Incubation Cell,
               <br />
-              India&#39;s Largest Prototyping Center & <br />
+              India&apos;s Largest Prototyping Center & <br />
               Manufacturing Knowledge Partner &rdquo;
             </p>
             {/* <footer className='text-sm'>T-WORKS FOUNDATION</footer> */}
@@ -254,8 +254,7 @@ export default function SignInViewPage() {
                   <div className='mb-4 text-center'>
                     <Mail className='mx-auto h-12 w-12 text-gray-400' />
                     <p className='mt-2 text-sm text-gray-600'>
-                      We&apos;ve sent a verification code to{' '}
-                      <strong>{email}</strong>
+                      We've sent a verification code to <strong>{email}</strong>
                     </p>
                   </div>
 
@@ -309,7 +308,7 @@ export default function SignInViewPage() {
                       onClick={handleSendOTP}
                       disabled={isLoading}
                     >
-                      Didn&#39;t receive the code? Resend
+                      Didn't receive the code? Resend
                     </button>
                   </div>
                 </form>
@@ -317,7 +316,7 @@ export default function SignInViewPage() {
 
               <div className='mt-6 text-center'>
                 <p className='text-white-600 text-sm'>
-                  Don&#39;t have an account?{' '}
+                  Don&apos;t have an account?{' '}
                   <Link
                     href='/auth/sign-up'
                     className='text-white-600 hover:text-white-500 font-medium hover:underline'

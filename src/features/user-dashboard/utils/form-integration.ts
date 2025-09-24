@@ -46,7 +46,7 @@ export const useFormIntegration = () => {
     }
 
     const projectId = generateProjectId();
-
+    
     // Add to dashboard (this will automatically sync to kanban)
     addPDProject({
       projectId,
@@ -77,9 +77,10 @@ export const useFormIntegration = () => {
     dueDate.setMonth(dueDate.getMonth() + 3);
 
     const orderId = generateOrderId();
-
+    
     // Add to dashboard (this will automatically sync to kanban)
     addFabProOrder({
+      orderId,
       orderName,
       customerName,
       startDate,
