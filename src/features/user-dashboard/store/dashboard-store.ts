@@ -20,7 +20,7 @@ interface DashboardStore {
     project: Omit<PDProject, 'id' | 'createdAt' | 'status'>
   ) => void;
   addFabProOrder: (
-    order: Omit<FabProOrder, 'id' | 'createdAt' | 'status'>
+    order: Omit<FabProOrder, 'id' | 'createdAt' | 'status' | 'orderId'>
   ) => void;
   updatePDProjectStatus: (projectId: string, status: ProjectStatus) => void;
   updateFabProOrderStatus: (orderId: string, status: ProjectStatus) => void;
@@ -66,7 +66,7 @@ export const useDashboardStore = create<DashboardStore>()(
           status: 'RFQ Submitted' as ProjectStatus,
           createdAt: new Date().toISOString()
         };
-        
+
         // Add to dashboard
         set((state) => ({
           pdProjects: [newProject, ...state.pdProjects]
@@ -74,7 +74,11 @@ export const useDashboardStore = create<DashboardStore>()(
 
         // Sync with kanban store
         const kanbanStore = useTaskStore.getState();
-        console.log('Adding PD project to kanban:', newProject.projectName, newProject.id);
+        console.log(
+          'Adding PD project to kanban:',
+          newProject.projectName,
+          newProject.id
+        );
         kanbanStore.addProjectTask(
           newProject.id,
           newProject.projectName,
@@ -93,7 +97,7 @@ export const useDashboardStore = create<DashboardStore>()(
           status: 'RFQ Submitted' as ProjectStatus,
           createdAt: new Date().toISOString()
         };
-        
+
         // Add to dashboard
         set((state) => ({
           fabProOrders: [newOrder, ...state.fabProOrders]
@@ -101,7 +105,11 @@ export const useDashboardStore = create<DashboardStore>()(
 
         // Sync with kanban store
         const kanbanStore = useTaskStore.getState();
-        console.log('Adding Fab Pro order to kanban:', newOrder.orderName, newOrder.id);
+        console.log(
+          'Adding Fab Pro order to kanban:',
+          newOrder.orderName,
+          newOrder.id
+        );
         kanbanStore.addProjectTask(
           newOrder.id,
           newOrder.orderName,
@@ -120,7 +128,10 @@ export const useDashboardStore = create<DashboardStore>()(
         // Sync with kanban store
         console.log('Updating PD project status in kanban:', projectId, status);
         const kanbanStore = useTaskStore.getState();
-        kanbanStore.updateTaskStatus(projectId, dashboardToKanbanStatus(status));
+        kanbanStore.updateTaskStatus(
+          projectId,
+          dashboardToKanbanStatus(status)
+        );
       },
 
       updateFabProOrderStatus: (orderId, status) => {
@@ -131,7 +142,11 @@ export const useDashboardStore = create<DashboardStore>()(
         }));
 
         // Sync with kanban store
-        console.log('Updating Fab Pro order status in kanban:', orderId, status);
+        console.log(
+          'Updating Fab Pro order status in kanban:',
+          orderId,
+          status
+        );
         const kanbanStore = useTaskStore.getState();
         kanbanStore.updateTaskStatus(orderId, dashboardToKanbanStatus(status));
       },
